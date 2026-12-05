@@ -17,7 +17,7 @@ permissions: read-all
 
 jobs:
   pkgdown:
-    uses: kbosirany/kworkflows/.github/workflows/r-pkgdown.yaml@v1.0.0
+    uses: kbosirany/kworkflows/.github/workflows/r-pkgdown.yaml@v1.1.0
     # To push the site to the gh-pages branch
     permissions:
       contents: write

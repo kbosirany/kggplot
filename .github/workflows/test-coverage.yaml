@@ -13,5 +13,5 @@ permissions: read-all
 
 jobs:
   coverage:
-    uses: kbosirany/kworkflows/.github/workflows/r-coverage.yaml@v1.0.0
+    uses: kbosirany/kworkflows/.github/workflows/r-coverage.yaml@v1.1.0
     secrets: inherit
