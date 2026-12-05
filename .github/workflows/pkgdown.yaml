@@ -1,9 +1,8 @@
-# Template kpkg.r 0.1.0: github/pkgdown.yaml
-# Adapted from https://github.com/r-lib/actions/tree/v2/examples
-#
-# The site of the main branch is published at the root of GitHub Pages and
-# the site of the dev branch in /dev. Both live on the gh-pages branch:
-# deployments use `clean: false` so that one never deletes the other.
+# Template kpkg.r 0.2.0.9000: github/pkgdown.yaml
+# pkgdown site on the gh-pages branch, main at the root and dev in /dev: the
+# reusable workflow r-pkgdown of https://github.com/kbosirany/kworkflows. It
+# runs dev/build_site.R when the package has it (folder of the site:
+# KPKG_DEST), else pkgdown::build_site().
 on:
   push:
     branches: [main, dev]
@@ -18,42 +17,7 @@ permissions: read-all
 
 jobs:
   pkgdown:
-    runs-on: ubuntu-latest
-    # Only one deployment at a time, so main and dev never race on gh-pages
-    concurrency:
-      group: pkgdown-${{ github.event_name != 'pull_request' || github.run_id }}
-    env:
-      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
-      # "devel" builds into docs/dev/, "release" into docs/
-      PKGDOWN_DEV_MODE: ${{ github.ref_name == 'dev' && 'devel' || 'release' }}
+    uses: kbosirany/kworkflows/.github/workflows/r-pkgdown.yaml@v1.1.0
+    # To push the site to the gh-pages branch
     permissions:
       contents: write
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: r-lib/actions/setup-pandoc@v2
-
-      - uses: r-lib/actions/setup-r@v2
-        with:
-          use-public-rspm: true
-
-      - uses: r-lib/actions/setup-r-dependencies@v2
-        with:
-          extra-packages: any::pkgdown, local::.
-          needs: website
-
-      - name: Build site
-        run: |
-          pkgdown::build_site_github_pages(
-            new_process = FALSE,
-            install = FALSE
-          )
-        shell: Rscript {0}
-
-      - name: Deploy to GitHub pages 🚀
-        if: github.event_name != 'pull_request'
-        uses: JamesIves/github-pages-deploy-action@v4
-        with:
-          clean: false
-          branch: gh-pages
-          folder: docs
