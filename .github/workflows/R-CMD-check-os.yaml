@@ -1,4 +1,4 @@
-# Template kpkg.r 0.10.3: github/R-CMD-check-os.yaml
+# Template kpkg.r 0.10.4: github/R-CMD-check-os.yaml
 # R CMD check with R release on macOS and Windows, on the runners: the
 # reusable workflow r-check of https://github.com/kbosirany/kpkg.r. Its
 # version is the tag after `@`. Apart from Ubuntu (workflow CI or
@@ -16,6 +16,6 @@ permissions: read-all
 
 jobs:
   check:
-    uses: kbosirany/kpkg.r/.github/workflows/r-check.yaml@v0.10.3
+    uses: kbosirany/kpkg.r/.github/workflows/r-check.yaml@v0.10.4
     with:
       os: '["macos-latest", "windows-latest"]'

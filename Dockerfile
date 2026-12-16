@@ -1,4 +1,4 @@
-# Template kpkg.r 0.10.3: docker/Dockerfile
+# Template kpkg.r 0.10.4: docker/Dockerfile
 # Image of the CI of kggplot, built by the workflow r-image of kpkg.r
 # (see vignette("ci", package = "kpkg.r")). The jobs that run in it do not
 # install the dependencies: keep the lines that install them below.
@@ -16,7 +16,7 @@ FROM rocker/r-ver:latest
 # Ubuntu, not /rocker_scripts/install_pandoc.sh: the script asks the GitHub
 # API for the latest version, which often refuses the runners (rate limit).
 # curl, gpg and git: codecov/codecov-action stops without them (coverage,
-# kpkg.r#66; git is missing from the template of kpkg.r 0.10.3, kggplot#22)
+# kpkg.r#66, kpkg.r#86)
 RUN apt-get update -qq \
   && apt-get install -y -qq --no-install-recommends pandoc curl gpg git \
   && rm -rf /var/lib/apt/lists/*
