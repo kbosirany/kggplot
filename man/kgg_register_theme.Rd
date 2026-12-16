@@ -32,8 +32,8 @@ name of a registered palette, or \code{NULL}.}
 }
 \description{
 A kggplot \emph{theme} bundles a ggplot2 theme and (optionally) a colour
-palette under one name, so \code{kggplot(..., theme = "inrae")} styles the whole
-plot. Register your own with \code{kgg_register_theme()} and
+palette under one name, so \code{kggplot(..., theme = "<name>")} styles the
+whole plot. Register your own with \code{kgg_register_theme()} and
 \code{kgg_register_palette()}.
 }
 \details{

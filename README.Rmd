@@ -62,7 +62,7 @@ pak::pak("kbosirany/kggplot")
 library(kggplot)
 
 kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species",
-        title = "Iris", theme = "inrae")
+        title = "Iris", theme = "minimal")
 
 # Several columns in y: long format is handled for you
 kggplot(iris, "Sepal.Length", c("Sepal.Width", "Petal.Width"), type = "line")
