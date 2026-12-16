@@ -34,7 +34,7 @@ A named character vector of colours.
 get_color_palette(c("A", "B", "C"), main_colors = c("red", "green", "blue"))
 #>       A       B       C 
 #>   "red" "green"  "blue" 
-get_color_palette(c("A", "B"), theme = "inrae")
+get_color_palette(c("A", "B"), theme = "okabe_ito")
 #>         A         B 
-#> "#00a3a6" "#9dc544" 
+#> "#E69F00" "#56B4E9" 
 ```

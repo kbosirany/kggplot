@@ -8,14 +8,12 @@ composable: a `kggplot` object is a *specification* that you can extend,
 restyle and combine before it is turned into a regular ggplot.
 
 ``` r
-
 library(kggplot)
 ```
 
 ## One call
 
 ``` r
-
 kggplot(
   iris, "Sepal.Length", "Sepal.Width", color = "Species",
   title = "Iris", theme = "bw"
@@ -49,7 +47,6 @@ pseudo-column `".series"` can be mapped to any aesthetic or used as a
 facet.
 
 ``` r
-
 kggplot(
   iris, "Sepal.Length", c("Sepal.Width", "Petal.Width"),
   type = "point", title = "Two variables, one call"
@@ -59,7 +56,6 @@ kggplot(
 ![](kggplot_files/figure-html/several-y-1.png)
 
 ``` r
-
 kggplot(
   iris, "Sepal.Length", c("Sepal.Width", "Petal.Length", "Petal.Width"),
   type = "smooth", facet = ".series", facet_args = list(scales = "free_y"),
@@ -76,14 +72,12 @@ converts the input to a data frame, so time series, matrices and plain
 vectors can be plotted directly:
 
 ``` r
-
 kggplot(AirPassengers, title = "Air passengers", theme = "minimal")
 ```
 
 ![](kggplot_files/figure-html/ts-1.png)
 
 ``` r
-
 kggplot(rnorm(200), type = "density", fill = I("grey70"))
 ```
 
@@ -98,18 +92,16 @@ histogram or counts for a lone `x`.
 lists the available types.
 
 ``` r
-
 kgg_types()
 #>  [1] "point"      "jitter"     "line"       "path"       "step"      
-#>  [6] "area"       "smooth"     "text"       "bar"        "col"       
-#> [11] "bar_dodge"  "count"      "histogram"  "density"    "ecdf"      
-#> [16] "cumFreq"    "boxplot"    "violin"     "ribbon"     "pointrange"
-#> [21] "errorbar"   "hline"      "vline"      "blank"      "sf"        
-#> [26] "convexhull"
+#>  [6] "area"       "smooth"     "text"       "tile"       "bar"       
+#> [11] "col"        "bar_dodge"  "count"      "histogram"  "density"   
+#> [16] "ecdf"       "cumFreq"    "boxplot"    "violin"     "ribbon"    
+#> [21] "pointrange" "errorbar"   "hline"      "vline"      "blank"     
+#> [26] "sf"         "convexhull"
 ```
 
 ``` r
-
 kggplot(
   mtcars, "cyl", fill = "gear", type = "count", palette = "okabe_ito",
   title = "Cars by cylinders and gears"
@@ -126,7 +118,6 @@ kggplot(
 ## Titles, legend and facets
 
 ``` r
-
 kggplot(
   iris, "Sepal.Length", "Sepal.Width", color = "Species",
   title = "Iris", subtitle = "Sepals", caption = "Source: datasets::iris",
@@ -151,30 +142,18 @@ list the registered ones; any `theme_<name>()` function on the search
 path also works (`theme = "light"`).
 
 ``` r
-
 kggplot(
   iris, "Sepal.Length", "Sepal.Width", color = "Species", facet = "Species",
-  theme = "inrae"
+  theme = "minimal", palette = "okabe_ito"
 )
 ```
 
-![](kggplot_files/figure-html/inrae-1.png)
+![](kggplot_files/figure-html/themes-1.png)
 
-The built-in `"inrae"` theme uses the colours of the INRAE graphic
-charter. The charter sets Raleway for titles and Avenir Next Pro
-Condensed for text; these fonts must be installed, so kggplot forces
-none. Opt in with:
-
-``` r
-
-options(
-  kggplot.title_family = "Raleway",
-  kggplot.base_family = "Avenir Next Condensed"
-)
-```
-
-Set `options(kggplot.theme = "inrae")` to make a theme the default for
-the session.
+Set `options(kggplot.theme = "minimal")` to make a theme the default for
+the session. A package can register its own themes with
+[`kgg_register_theme()`](https://kbosirany.github.io/kggplot/reference/kgg_register_theme.md)
+when it is loaded.
 
 ## Composing plots
 
@@ -183,11 +162,10 @@ share one palette and one legend, so a level keeps its colour whatever
 layer it comes from.
 
 ``` r
-
 obs <- data.frame(t = 1:10, v = cumsum(rep(1, 10)))
 sim <- data.frame(t = 1:10, v = cumsum(rep(1.2, 10)))
 
-kggplot(obs, "t", "v", color = "Observed", type = "point", theme = "inrae") +
+kggplot(obs, "t", "v", color = "Observed", type = "point", theme = "minimal") +
   kggplot(sim, "t", "v", color = "Simulated", type = "line")
 ```
 
@@ -200,7 +178,6 @@ new data. Without new data,
 reuses the first layer’s data, which is handy for adding a smoother:
 
 ``` r
-
 kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species") |>
   kgg_add(type = "smooth")
 ```
@@ -210,7 +187,6 @@ kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species") |>
 Any ggplot2 component can be added with `+`; it is applied last:
 
 ``` r
-
 kggplot(iris, "Sepal.Length", "Sepal.Width", theme = "minimal") +
   ggplot2::geom_hline(yintercept = 3, linetype = "dashed") +
   ggplot2::scale_x_log10()
@@ -222,7 +198,6 @@ Pipe-friendly modifiers change one thing at a time and leave the
 original untouched:
 
 ``` r
-
 p <- kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species")
 
 p |>
@@ -262,7 +237,6 @@ Layers with their own data share the panels of a facet variable, in the
 same order, and a series keeps its colour across layers.
 
 ``` r
-
 dates <- seq(as.Date("2024-05-01"), by = "day", length.out = 60)
 panels <- c("LAI", "Available water ratio", "Irrigation")
 simulate <- function(simulation, shift) {
@@ -294,7 +268,7 @@ colors <- c(Simulation = "#00a3a6", Reference = "#e07a5f")
 
 kggplot(
   curves, "date", "mean", ymin = "lo", ymax = "hi", fill = "simulation",
-  type = "ribbon", palette = colors, theme = "inrae", legend = "bottom",
+  type = "ribbon", palette = colors, theme = "minimal", legend = "bottom",
   facet = panel ~ ., facet_args = list(scales = "free_y", switch = "y"),
   xlab = NA, ylab = NA, labels = list(color = NA, fill = NA)
 ) +
@@ -323,7 +297,6 @@ is as square as possible by default, and identical legends are merged
 into a single one, as in a facet.
 
 ``` r
-
 a <- kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species")
 b <- kggplot(iris, "Petal.Length", "Petal.Width", color = "Species")
 kgg_grid(Sepal = a, Petal = b, a, b, title = "Iris", tags = "A")
@@ -337,7 +310,6 @@ levels, so the merged legend is accurate. Use `scales = "free"` to keep
 each plot’s own scales.
 
 ``` r
-
 kgg_grid(
   kggplot(iris[iris$Species != "setosa", ], "Sepal.Length", "Sepal.Width",
           color = "Species"),
@@ -354,7 +326,6 @@ fit in the grid (error otherwise), and empty rows or columns trigger a
 warning.
 
 ``` r
-
 kgg_grid_dims(7)
 #> $nrow
 #> [1] 3
@@ -380,7 +351,6 @@ and
 also accept a `kggplot`.
 
 ``` r
-
 g <- as_ggplot(p)
 class(g)
 #> [1] "ggplot2::ggplot" "ggplot"          "ggplot2::gg"     "S7_object"      
@@ -403,7 +373,6 @@ Everything is S3 or a registry:
   [`kgg_register_palette()`](https://kbosirany.github.io/kggplot/reference/kgg_register_theme.md).
 
 ``` r
-
 kgg_register_palette("traffic", c("#2ecc71", "#f1c40f", "#e74c3c"))
 kgg_register_theme("traffic", ggplot2::theme_bw, palette = "traffic")
 kgg_register_type("hollow", ggplot2::geom_point, params = list(shape = 1))
