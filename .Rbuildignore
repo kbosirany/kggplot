@@ -11,3 +11,5 @@
 ^Dockerfile$
 ^\.dockerignore$
 ^\.devcontainer$
+^AGENTS\.md$
+^CLAUDE\.md$
