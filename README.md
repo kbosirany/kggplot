@@ -38,7 +38,7 @@ pak::pak("kbosirany/kggplot")
 library(kggplot)
 
 kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species",
-        title = "Iris", theme = "inrae")
+        title = "Iris", theme = "minimal")
 ```
 
 <img src="man/figures/README-example-1.png" alt="" width="70%" />
