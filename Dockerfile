@@ -15,9 +15,10 @@ FROM rocker/r-ver:latest
 # pandoc, for the vignettes and the README (rmarkdown). The package of
 # Ubuntu, not /rocker_scripts/install_pandoc.sh: the script asks the GitHub
 # API for the latest version, which often refuses the runners (rate limit).
-# curl and gpg: codecov/codecov-action stops without them (coverage, kpkg.r#66)
+# curl, gpg and git: codecov/codecov-action stops without them (coverage,
+# kpkg.r#66; git is missing from the template of kpkg.r 0.10.3, kggplot#22)
 RUN apt-get update -qq \
-  && apt-get install -y -qq --no-install-recommends pandoc curl gpg \
+  && apt-get install -y -qq --no-install-recommends pandoc curl gpg git \
   && rm -rf /var/lib/apt/lists/*
 
 RUN R -q -e "install.packages('pak')"
