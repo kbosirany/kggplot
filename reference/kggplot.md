@@ -187,7 +187,7 @@ component can be added with `+` (`+ theme(...)`, `+ geom_hline()`,
 ``` r
 # scatter plot, coloured, themed: one call
 kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species",
-        title = "Iris", theme = "minimal")
+        title = "Iris", theme = "inrae")
 
 
 # several y columns at once, long-format handled for you

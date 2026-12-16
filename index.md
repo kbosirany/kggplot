@@ -12,6 +12,7 @@ ggplot2 part of [kplot](https://github.com/kbosirany/kplot).
 ## Installation
 
 ``` r
+
 # install.packages("pak")
 pak::pak("kbosirany/kggplot")
 ```
@@ -19,15 +20,17 @@ pak::pak("kbosirany/kggplot")
 ## Example
 
 ``` r
+
 library(kggplot)
 
 kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species",
-        title = "Iris", theme = "minimal")
+        title = "Iris", theme = "inrae")
 ```
 
 ![](reference/figures/README-example-1.png)
 
 ``` r
+
 
 # Several columns in y: long format is handled for you
 kggplot(iris, "Sepal.Length", c("Sepal.Width", "Petal.Width"), type = "line")
@@ -36,6 +39,7 @@ kggplot(iris, "Sepal.Length", c("Sepal.Width", "Petal.Width"), type = "line")
 ![](reference/figures/README-example-2.png)
 
 ``` r
+
 
 # Superpose two datasets: shared palette and legend
 obs <- data.frame(t = 1:10, v = cumsum(rep(1, 10)))
@@ -48,6 +52,7 @@ kggplot(obs, "t", "v", color = "Observed", type = "point") +
 ![](reference/figures/README-example-3.png)
 
 ``` r
+
 
 # Several plots in one grid: square layout, a single shared legend
 a <- kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species")
