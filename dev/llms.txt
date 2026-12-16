@@ -22,7 +22,7 @@ pak::pak("kbosirany/kggplot")
 library(kggplot)
 
 kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species",
-        title = "Iris", theme = "inrae")
+        title = "Iris", theme = "minimal")
 ```
 
 ![](reference/figures/README-example-1.png)

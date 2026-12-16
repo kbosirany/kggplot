@@ -35,8 +35,15 @@
 
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="development version" id="kggplot-development-version">kggplot (development version)<a class="anchor" aria-label="anchor" href="#kggplot-development-version"></a></h2>
+<div class="section level3">
+<h3 id="breaking-changes-development-version">Breaking changes<a class="anchor" aria-label="anchor" href="#breaking-changes-development-version"></a></h3>
+<ul><li>The <code>"inrae"</code> theme and palette moved to the package kggplot.inrae (<a href="https://forge.inrae.fr/kevin.orlando/kggplot.inrae" class="external-link uri">https://forge.inrae.fr/kevin.orlando/kggplot.inrae</a>), which registers them when it is loaded: add <code><a href="https://rdrr.io/r/base/library.html" class="external-link">library(kggplot.inrae)</a></code> to keep <code>theme = "inrae"</code> (<a href="https://github.com/kbosirany/kggplot/issues/28" class="external-link">#28</a>). kggplot no longer refers to any institution. The font options are renamed <code>kggplot.inrae.base_family</code> and <code>kggplot.inrae.title_family</code>.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="new-features-development-version">New features<a class="anchor" aria-label="anchor" href="#new-features-development-version"></a></h3>
 <ul><li>New plot type <code>tile</code> (<code>geom_tile()</code>): heatmaps, from a <code>fill</code> column and two numeric or categorical axes (use <code>type = "text"</code> with <code>label</code> to write the values on the tiles).</li>
 </ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.3.1" id="kggplot-031">kggplot 0.3.1<a class="anchor" aria-label="anchor" href="#kggplot-031"></a></h2>
 <p>This version improves <code><a href="../reference/kgg_grid.html">kgg_grid()</a></code>: scales are now shared across the plots.</p>

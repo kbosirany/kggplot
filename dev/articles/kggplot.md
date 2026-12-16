@@ -144,26 +144,16 @@ path also works (`theme = "light"`).
 ``` r
 kggplot(
   iris, "Sepal.Length", "Sepal.Width", color = "Species", facet = "Species",
-  theme = "inrae"
+  theme = "minimal", palette = "okabe_ito"
 )
 ```
 
-![](kggplot_files/figure-html/inrae-1.png)
+![](kggplot_files/figure-html/themes-1.png)
 
-The built-in `"inrae"` theme uses the colours of the INRAE graphic
-charter. The charter sets Raleway for titles and Avenir Next Pro
-Condensed for text; these fonts must be installed, so kggplot forces
-none. Opt in with:
-
-``` r
-options(
-  kggplot.title_family = "Raleway",
-  kggplot.base_family = "Avenir Next Condensed"
-)
-```
-
-Set `options(kggplot.theme = "inrae")` to make a theme the default for
-the session.
+Set `options(kggplot.theme = "minimal")` to make a theme the default for
+the session. A package can register its own themes with
+[`kgg_register_theme()`](https://kbosirany.github.io/kggplot/dev/reference/kgg_register_theme.md)
+when it is loaded.
 
 ## Composing plots
 
@@ -175,7 +165,7 @@ layer it comes from.
 obs <- data.frame(t = 1:10, v = cumsum(rep(1, 10)))
 sim <- data.frame(t = 1:10, v = cumsum(rep(1.2, 10)))
 
-kggplot(obs, "t", "v", color = "Observed", type = "point", theme = "inrae") +
+kggplot(obs, "t", "v", color = "Observed", type = "point", theme = "minimal") +
   kggplot(sim, "t", "v", color = "Simulated", type = "line")
 ```
 
@@ -278,7 +268,7 @@ colors <- c(Simulation = "#00a3a6", Reference = "#e07a5f")
 
 kggplot(
   curves, "date", "mean", ymin = "lo", ymax = "hi", fill = "simulation",
-  type = "ribbon", palette = colors, theme = "inrae", legend = "bottom",
+  type = "ribbon", palette = colors, theme = "minimal", legend = "bottom",
   facet = panel ~ ., facet_args = list(scales = "free_y", switch = "y"),
   xlab = NA, ylab = NA, labels = list(color = NA, fill = NA)
 ) +
