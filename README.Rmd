@@ -16,15 +16,15 @@ then run devtools::build_readme(). -->
 
 <!-- badges: start -->
 
-[![R-CMD-check][github-check-badge]][github-check]
+[![CI][github-check-badge]][github-check]
 [![Codecov test coverage][codecov-badge]][codecov]
 [![Lifecycle: experimental][lifecycle-badge]][lifecycle]
 [![License: AGPL v3][license-badge]][license]
 
 [github-check-badge]:
-https://github.com/kbosirany/kggplot/actions/workflows/R-CMD-check.yaml/badge.svg
+https://github.com/kbosirany/kggplot/actions/workflows/CI.yaml/badge.svg
 [github-check]:
-https://github.com/kbosirany/kggplot/actions/workflows/R-CMD-check.yaml
+https://github.com/kbosirany/kggplot/actions/workflows/CI.yaml
 [codecov-badge]:
 https://codecov.io/gh/kbosirany/kggplot/graph/badge.svg
 [codecov]:
