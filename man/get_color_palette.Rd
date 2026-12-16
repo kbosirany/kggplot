@@ -23,6 +23,6 @@ otherwise the colours are interpolated.
 }
 \examples{
 get_color_palette(c("A", "B", "C"), main_colors = c("red", "green", "blue"))
-get_color_palette(c("A", "B"), theme = "inrae")
+get_color_palette(c("A", "B"), theme = "okabe_ito")
 
 }

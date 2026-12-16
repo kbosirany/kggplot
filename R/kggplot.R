@@ -73,7 +73,7 @@
 #' @examples
 #' # scatter plot, coloured, themed: one call
 #' kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species",
-#'         title = "Iris", theme = "inrae")
+#'         title = "Iris", theme = "minimal")
 #'
 #' # several y columns at once, long-format handled for you
 #' kggplot(iris, "Sepal.Length", c("Sepal.Width", "Petal.Width"),

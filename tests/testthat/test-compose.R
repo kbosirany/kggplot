@@ -1,14 +1,14 @@
 test_that("+ superposes two kggplots with a shared legend and palette", {
   p <- kggplot(obs, "t", "v", color = "Observed", type = "point",
-               theme = "inrae") +
+               palette = "okabe_ito") +
     kggplot(sim, "t", "v", color = "Simulated", type = "line")
   expect_length(p$layers, 2)
   r <- render(p)
   expect_length(r$plot$layers, 2)
   cols <- unique(c(r$built$data[[1]]$colour, r$built$data[[2]]$colour))
-  expect_equal(sort(cols), sort(c("#00a3a6", "#9dc544")))
-  expect_equal(r$built$data[[1]]$colour[1], "#00a3a6")
-  expect_equal(r$built$data[[2]]$colour[1], "#9dc544")
+  expect_equal(sort(cols), sort(c("#E69F00", "#56B4E9")))
+  expect_equal(r$built$data[[1]]$colour[1], "#E69F00")
+  expect_equal(r$built$data[[2]]$colour[1], "#56B4E9")
 })
 
 test_that("right-hand settings override, left ones are kept otherwise", {

@@ -6,7 +6,7 @@ then run devtools::build_readme(). -->
 
 <!-- badges: start -->
 
-[![R-CMD-check](https://github.com/kbosirany/kggplot/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/kbosirany/kggplot/actions/workflows/R-CMD-check.yaml)
+[![CI](https://github.com/kbosirany/kggplot/actions/workflows/CI.yaml/badge.svg)](https://github.com/kbosirany/kggplot/actions/workflows/CI.yaml)
 [![Codecov test
 coverage](https://codecov.io/gh/kbosirany/kggplot/graph/badge.svg)](https://app.codecov.io/gh/kbosirany/kggplot)
 [![Lifecycle:
@@ -38,10 +38,10 @@ pak::pak("kbosirany/kggplot")
 library(kggplot)
 
 kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species",
-        title = "Iris", theme = "inrae")
+        title = "Iris", theme = "minimal")
 ```
 
-<img src="man/figures/README-example-1.png" width="70%" />
+<img src="man/figures/README-example-1.png" alt="" width="70%" />
 
 ``` r
 
@@ -49,7 +49,7 @@ kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species",
 kggplot(iris, "Sepal.Length", c("Sepal.Width", "Petal.Width"), type = "line")
 ```
 
-<img src="man/figures/README-example-2.png" width="70%" />
+<img src="man/figures/README-example-2.png" alt="" width="70%" />
 
 ``` r
 
@@ -61,7 +61,7 @@ kggplot(obs, "t", "v", color = "Observed", type = "point") +
   kggplot(sim, "t", "v", color = "Simulated", type = "line")
 ```
 
-<img src="man/figures/README-example-3.png" width="70%" />
+<img src="man/figures/README-example-3.png" alt="" width="70%" />
 
 ``` r
 
@@ -71,7 +71,7 @@ b <- kggplot(iris, "Petal.Length", "Petal.Width", color = "Species")
 kgg_grid(a, b, a, b, title = "Iris", tags = "A")
 ```
 
-<img src="man/figures/README-example-4.png" width="70%" />
+<img src="man/figures/README-example-4.png" alt="" width="70%" />
 
 See `vignette("kggplot")` (“Get started”) for the full tour: input data,
 plot types, titles, themes and palettes, facets, composing plots, grids,

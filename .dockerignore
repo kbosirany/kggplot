@@ -1,0 +1,4 @@
+# Template kpkg.r 0.10.4: docker/dockerignore
+# Context of the image of the CI: only DESCRIPTION (see Dockerfile)
+*
+!DESCRIPTION

@@ -53,7 +53,7 @@ issue_figure <- function(limits = TRUE) {
     d$continuous, "date", "mean", ymin = "ymin", ymax = "ymax",
     fill = "simulation", type = "ribbon",
     facet = panel ~ ., facet_args = list(scales = "free_y", switch = "y"),
-    theme = "inrae", palette = d$colors, legend = "bottom",
+    theme = "minimal", palette = d$colors, legend = "bottom",
     xlab = NA, ylab = NA, labels = list(color = NA, fill = NA)
   ) +
     kggplot(d$continuous, "date", "mean", color = "simulation", type = "line",

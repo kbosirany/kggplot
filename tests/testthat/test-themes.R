@@ -1,35 +1,7 @@
-test_that("registered theme applies its palette", {
-  r <- render(kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species",
-                      theme = "inrae"))
-  expect_equal(
-    unique(r$built$data[[1]]$colour), c("#00a3a6", "#9dc544", "#423089")
-  )
-})
-
-test_that("the inrae theme is self-contained and honours the font option", {
-  th <- resolve_theme("inrae", 14)$theme
-  expect_s3_class(th, "theme")
-  expect_equal(th$text$size, 14)
-  expect_equal(th$strip.background$fill, "#00a3a6")
-  old_opts <- options(
-    kggplot.base_family = "serif", kggplot.title_family = "mono"
-  )
-  on.exit(options(old_opts))
-  th <- resolve_theme("inrae")$theme
-  expect_equal(th$text$family, "serif")
-  expect_equal(th$plot.title$family, "mono")
-  options(kggplot.title_family = NULL)
-  expect_equal(resolve_theme("inrae")$theme$plot.title$family, "serif")
-  expect_s3_class(
-    render(kggplot(iris, "Sepal.Length", "Sepal.Width", facet = "Species",
-                   theme = "inrae"))$plot,
-    "ggplot"
-  )
-})
-
 test_that("palette argument overrides the theme palette", {
+  kgg_register_theme("bw_okabe", ggplot2::theme_bw, palette = "okabe_ito")
   r <- render(kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species",
-                      theme = "inrae", palette = c("red", "green", "blue")))
+                      theme = "bw_okabe", palette = c("red", "green", "blue")))
   expect_equal(unique(r$built$data[[1]]$colour), c("red", "green", "blue"))
   r2 <- render(kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species",
                        palette = "okabe_ito"))
@@ -56,9 +28,9 @@ test_that("a palette can be a function", {
   expect_equal(unique(r$built$data[[1]]$colour), "black")
 })
 
-test_that("continuous colours use a gradient", {
+test_that("a palette on continuous colours gives a gradient", {
   r <- render(kggplot(iris, "Sepal.Length", "Sepal.Width",
-                      color = "Petal.Length", theme = "inrae"))
+                      color = "Petal.Length", palette = "okabe_ito"))
   expect_s3_class(r$plot$scales$get_scales("colour"), "ScaleContinuous")
 })
 
@@ -105,7 +77,7 @@ test_that("get_color_palette works as before", {
     c(A = "red", B = "green", C = "blue")
   )
   expect_equal(
-    names(get_color_palette(c("a", "b"), theme = "inrae")), c("a", "b")
+    names(get_color_palette(c("a", "b"), theme = "okabe_ito")), c("a", "b")
   )
   expect_error(get_color_palette("a"), "theme")
   expect_length(get_color_palette(1:10, main_colors = c("red", "blue")), 10)
