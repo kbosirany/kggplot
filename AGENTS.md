@@ -26,26 +26,21 @@ the code that calls kggplot.
 - `kbosirany/kpkg.r`: writes the CI (`Dockerfile`, `.github/workflows/`,
   template version in their header). Update it with its templates, not by
   hand.
+- `kevin.orlando/kggplot.inrae` (forge INRAE): the INRAE theme and
+  palette, registered with `kgg_register_theme()` when it is loaded. It
+  depends on kggplot, never the reverse: a change of the registries reaches
+  it.
 - `kbosirany/kquarto.r`, `kevin.orlando/kquarto.r.inrae`: the same split
   between a neutral core and an INRAE layer, for reports.
 
 ## Decisions in force
 
-- 2026-10-03 (392f739): the `"inrae"` theme and palette (charter v4.2) are
-  written in `R/themes.R`, with no dependency on InraeThemes, which broke
-  the CI dependency resolution.
-- 2026-10-03: no font is forced: the charter's fonts (Raleway, Avenir Next
-  Pro Condensed) must be installed, and Avenir is proprietary. Set them
-  with `options(kggplot.base_family = , kggplot.title_family = )`.
-
-## Open questions
-
-- 2026-12-16 (#26): move the INRAE layer to a package `kggplot.inrae` on
-  the forge, beside `kpkg.r.inrae` and `kquarto.r.inrae`? It would register
-  its theme and palette with `kgg_register_theme()` in `.onLoad()`, and
-  kggplot would keep no reference to INRAE. Trigger: the charter needs a
-  dependency (fonts with `systemfonts` or `showtext`, logo) or more than
-  one theme. To decide.
+- 2026-12-16 (#28, replaces the built-in `"inrae"` theme of 2026-10-03):
+  kggplot refers to no institution, like kquarto.r. The INRAE theme and
+  palette are in `kggplot.inrae`, so the charter can grow (fonts, logo)
+  with its own dependencies. Done while kggplot is young: removing
+  `theme = "inrae"` breaks the code that calls it. Rejected: keeping it
+  until a dependency is needed (the break would cost more later).
 
 ## Conventions
 
