@@ -6,6 +6,8 @@
 ^pkgdown$
 ^public$
 ^\.github$
-^\.gitlab-ci\.yml$
 ^\.lintr$
 ^README\.Rmd$
+^Dockerfile$
+^\.dockerignore$
+^\.devcontainer$
