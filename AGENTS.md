@@ -1,10 +1,5 @@
 # kggplot: project context
 
-What the code and git do not say: the goal, the decisions in force, the
-open questions. Update this file in the same PR as the change: replace the
-outdated line, date it, cite the issue. Stay under 100 lines; history goes
-to `NEWS.md` and the issues.
-
 ## Goal
 
 Draw a complete ggplot2 graphic (reshaping, mappings, geometry, labels,
@@ -41,18 +36,6 @@ the code that calls kggplot.
   with its own dependencies. Done while kggplot is young: removing
   `theme = "inrae"` breaks the code that calls it. Rejected: keeping it
   until a dependency is needed (the break would cost more later).
-
-## Conventions
-
-- Everything in English: code, roxygen, README, NEWS, commits (`feat:`,
-  `fix:`, `docs:`...). 80 characters per line.
-- Issue, branch from `dev`, draft PR to `dev`; `dev` goes to `main` for a
-  release.
-- 2026-12-17 (#35, #37): `dev` and `main` take no direct push (rulesets
-  of the same names). A PR
-  merges once the jobs of `CI` and `actionlint` pass; `R-CMD-check-os`
-  is not required, it does not run on PRs. The version commits of a
-  release go through a PR too.
 
 ## Check a change
 
