@@ -1,6 +1,12 @@
 # Changelog
 
-## kggplot (development version)
+## kggplot 0.4.1
+
+No change for users: maintenance of the continuous integration, which
+now follows the minor and patch releases of kpkg.r
+([\#41](https://github.com/kbosirany/kggplot/issues/41)), and of the
+site configuration
+([\#39](https://github.com/kbosirany/kggplot/issues/39)).
 
 ## kggplot 0.4.0
 
