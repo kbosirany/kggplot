@@ -1,5 +1,7 @@
 # Changelog
 
+## kggplot (development version)
+
 ## kggplot 0.4.1
 
 No change for users: maintenance of the continuous integration, which
