@@ -1,3 +1,9 @@
+# kggplot 0.4.1
+
+No change for users: maintenance of the continuous integration, which
+now follows the minor and patch releases of kpkg.r (#41), and of the
+site configuration (#39).
+
 # kggplot 0.4.0
 
 ## Breaking changes

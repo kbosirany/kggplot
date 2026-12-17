@@ -47,7 +47,12 @@ the code that calls kggplot.
 - Everything in English: code, roxygen, README, NEWS, commits (`feat:`,
   `fix:`, `docs:`...). 80 characters per line.
 - Issue, branch from `dev`, draft PR to `dev`; `dev` goes to `main` for a
-  release. Labels: the GitHub defaults.
+  release.
+- 2026-12-17 (#35, #37): `dev` and `main` take no direct push (rulesets
+  of the same names). A PR
+  merges once the jobs of `CI` and `actionlint` pass; `R-CMD-check-os`
+  is not required, it does not run on PRs. The version commits of a
+  release go through a PR too.
 
 ## Check a change
 
