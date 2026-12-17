@@ -1,4 +1,4 @@
-# Template kpkg.r 0.10.4: github/lint.yaml
+# Template kpkg.r 0.11.0: github/lint.yaml
 # actionlint checks the workflows of .github/workflows/: their syntax, the
 # expressions and the inputs of the actions they use. Apart from CI: it
 # does not need the image (kpkg.r#72).
