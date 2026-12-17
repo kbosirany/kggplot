@@ -48,7 +48,8 @@ the code that calls kggplot.
   `fix:`, `docs:`...). 80 characters per line.
 - Issue, branch from `dev`, draft PR to `dev`; `dev` goes to `main` for a
   release.
-- 2026-12-17 (#35): `dev` takes no direct push (ruleset `dev`). A PR
+- 2026-12-17 (#35, #37): `dev` and `main` take no direct push (rulesets
+  of the same names). A PR
   merges once the jobs of `CI` and `actionlint` pass; `R-CMD-check-os`
   is not required, it does not run on PRs. The version commits of a
   release go through a PR too.
