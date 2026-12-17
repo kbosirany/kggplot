@@ -47,7 +47,7 @@ the code that calls kggplot.
 - Everything in English: code, roxygen, README, NEWS, commits (`feat:`,
   `fix:`, `docs:`...). 80 characters per line.
 - Issue, branch from `dev`, draft PR to `dev`; `dev` goes to `main` for a
-  release. Labels: the GitHub defaults.
+  release.
 
 ## Check a change
 
