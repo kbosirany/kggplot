@@ -1,5 +1,32 @@
 # Changelog
 
+## kggplot 0.4.1
+
+No change for users: maintenance of the continuous integration, which
+now follows the minor and patch releases of kpkg.r
+([\#41](https://github.com/kbosirany/kggplot/issues/41)), and of the
+site configuration
+([\#39](https://github.com/kbosirany/kggplot/issues/39)).
+
+## kggplot 0.4.0
+
+### Breaking changes
+
+- The `"inrae"` theme and palette moved to the package kggplot.inrae
+  (<https://forge.inrae.fr/kevin.orlando/kggplot.inrae>), which
+  registers them when it is loaded: add
+  [`library(kggplot.inrae)`](https://rdrr.io/r/base/library.html) to
+  keep `theme = "inrae"`
+  ([\#28](https://github.com/kbosirany/kggplot/issues/28)). kggplot no
+  longer refers to any institution. The font options are renamed
+  `kggplot.inrae.base_family` and `kggplot.inrae.title_family`.
+
+### New features
+
+- New plot type `tile` (`geom_tile()`): heatmaps, from a `fill` column
+  and two numeric or categorical axes (use `type = "text"` with `label`
+  to write the values on the tiles).
+
 ## kggplot 0.3.1
 
 This version improves

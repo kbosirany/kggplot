@@ -1,7 +1,7 @@
 # Themes and palettes
 
 A kggplot *theme* bundles a ggplot2 theme and (optionally) a colour
-palette under one name, so `kggplot(..., theme = "inrae")` styles the
+palette under one name, so `kggplot(..., theme = "<name>")` styles the
 whole plot. Register your own with `kgg_register_theme()` and
 `kgg_register_palette()`.
 
@@ -56,8 +56,8 @@ package works); a ggplot2 theme object; or a function taking
 
 ``` r
 kgg_themes()
-#>  [1] "default"  "grey"     "minimal"  "bw"       "classic"  "light"   
-#>  [7] "dark"     "linedraw" "void"     "inrae"   
+#> [1] "default"  "grey"     "minimal"  "bw"       "classic"  "light"    "dark"    
+#> [8] "linedraw" "void"    
 kgg_register_palette("traffic", c("#2ecc71", "#f1c40f", "#e74c3c"))
 kgg_register_theme("traffic", ggplot2::theme_bw, palette = "traffic")
 kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species",

@@ -13,7 +13,7 @@ compose it with +, or convert it with as_ggplot()."></head><body>
 
     <a class="navbar-brand me-2" href="../index.html">kggplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.3.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.4.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -36,7 +36,7 @@ compose it with +, or convert it with as_ggplot()."></head><body>
   <main id="main" class="col-md-9"><div class="page-header">
 
       <h1>Draw a complete plot in one call</h1>
-      <small class="dont-index">Source: <a href="https://github.com/kbosirany/kggplot/blob/v0.3.1/R/kggplot.R" class="external-link"><code>R/kggplot.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/kbosirany/kggplot/blob/main/R/kggplot.R" class="external-link"><code>R/kggplot.R</code></a></small>
       <div class="d-none name"><code>kggplot.Rd</code></div>
     </div>
 
@@ -218,7 +218,7 @@ ggplot2 component can be added with <code>+</code> (<code>+ theme(...)</code>, <
     <h2 id="ref-examples">Examples<a class="anchor" aria-label="anchor" href="#ref-examples"></a></h2>
     <div class="sourceCode"><pre class="sourceCode r"><code><span class="r-in"><span><span class="co"># scatter plot, coloured, themed: one call</span></span></span>
 <span class="r-in"><span><span class="fu">kggplot</span><span class="op">(</span><span class="va">iris</span>, <span class="st">"Sepal.Length"</span>, <span class="st">"Sepal.Width"</span>, color <span class="op">=</span> <span class="st">"Species"</span>,</span></span>
-<span class="r-in"><span>        title <span class="op">=</span> <span class="st">"Iris"</span>, theme <span class="op">=</span> <span class="st">"inrae"</span><span class="op">)</span></span></span>
+<span class="r-in"><span>        title <span class="op">=</span> <span class="st">"Iris"</span>, theme <span class="op">=</span> <span class="st">"minimal"</span><span class="op">)</span></span></span>
 <span class="r-plt img"><img src="kggplot-1.png" alt="" width="700" height="433"></span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># several y columns at once, long-format handled for you</span></span></span>
