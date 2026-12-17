@@ -1,4 +1,4 @@
-# Template kpkg.r 0.11.0: github/CI.yaml
+# Template kpkg.r 1.0.0: github/CI.yaml
 # Continuous integration of the package in the image of its Dockerfile
 # (kpkg.r::use_kpkg_docker()): the reusable workflows of
 # https://github.com/kbosirany/kpkg.r, at the tag after `@`. As a pipeline
@@ -24,7 +24,7 @@ permissions: read-all
 
 jobs:
   image:
-    uses: kbosirany/kpkg.r/.github/workflows/r-image.yaml@v0.11.0
+    uses: kbosirany/kpkg.r/.github/workflows/r-image.yaml@v1
     # To push the image to ghcr.io
     permissions:
       contents: read
@@ -32,21 +32,21 @@ jobs:
 
   check:
     needs: image
-    uses: kbosirany/kpkg.r/.github/workflows/r-check.yaml@v0.11.0
+    uses: kbosirany/kpkg.r/.github/workflows/r-check.yaml@v1
     with:
       os: '["ubuntu-latest"]'
       image: ${{ needs.image.outputs.image }}
 
   coverage:
     needs: image
-    uses: kbosirany/kpkg.r/.github/workflows/r-coverage.yaml@v0.11.0
+    uses: kbosirany/kpkg.r/.github/workflows/r-coverage.yaml@v1
     with:
       image: ${{ needs.image.outputs.image }}
     secrets: inherit
 
   pkgdown:
     needs: image
-    uses: kbosirany/kpkg.r/.github/workflows/r-pkgdown.yaml@v0.11.0
+    uses: kbosirany/kpkg.r/.github/workflows/r-pkgdown.yaml@v1
     with:
       image: ${{ needs.image.outputs.image }}
     # To push the site to the gh-pages branch
