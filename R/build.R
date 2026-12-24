@@ -29,7 +29,8 @@ as_ggplot.ggplot <- function(x, ...) x
 #' @export
 #' @rdname as_ggplot
 as_ggplot.kggplot <- function(x, ..., shared = NULL) {
-  res <- resolve_layers(x)
+  y2 <- apply_y2(resolve_layers(x))
+  res <- y2$res
 
   p <- ggplot2::ggplot()
   full <- full_keys(res, shared)
@@ -40,6 +41,7 @@ as_ggplot.kggplot <- function(x, ..., shared = NULL) {
   p <- add_color_scales(p, res, pal, shared)
   p <- p + build_labs(res, x$labels)
   if (!is.null(theme$theme)) p <- p + theme$theme
+  p <- add_y2_scales(p, y2, res, x$ylab2)
   p <- add_legend(p, x$legend)
   p <- add_facet(p, x$facet, x$facet_args)
 
