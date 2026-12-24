@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">kggplot</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.4.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Released version">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -33,6 +33,19 @@
       <small>Source: <a href="https://github.com/kbosirany/kggplot/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.5.0" id="kggplot-050">kggplot 0.5.0<a class="anchor" aria-label="anchor" href="#kggplot-050"></a></h2>
+<p>This version adds a secondary y axis and fixes the shared legends of <code><a href="../reference/kgg_grid.html">kgg_grid()</a></code>.</p>
+<div class="section level3">
+<h3 id="new-features-0-5-0">New features<a class="anchor" aria-label="anchor" href="#new-features-0-5-0"></a></h3>
+<ul><li>Secondary y axis: <code>y2 = "column"</code> draws columns on a second axis on the right (title with <code>ylab2</code>, or <code>kgg_labs(y2 = )</code>) (<a href="https://github.com/kbosirany/kggplot/issues/51" class="external-link">#51</a>). The series of <code>y2</code> are mapped linearly onto the range of the primary series, and the axis on the right is the exact inverse of the map, the same in every layer and every panel. Lines on the right axis are dashed, and the axis takes the colour of its series when one colour identifies it. Works with the types <code>point</code>, <code>jitter</code>, <code>line</code>, <code>path</code>, <code>step</code> and <code>smooth</code>; bars and areas, <code>ymin</code>/<code>ymax</code> and a missing primary series are refused with a clear message.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="changes-in-the-grids-0-5-0">Changes in the grids<a class="anchor" aria-label="anchor" href="#changes-in-the-grids-0-5-0"></a></h3>
+<ul><li>
+<code><a href="../reference/kgg_grid.html">kgg_grid()</a></code> draws one legend per legend title (<a href="https://github.com/kbosirany/kggplot/issues/53" class="external-link">#53</a>). Plots with the same title and only some levels in common now share one legend showing every level, instead of one legend each. Plots with different titles no longer mix their levels, colours or limits: to share a scale between columns with different names, give them the same legend title.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.4.1" id="kggplot-041">kggplot 0.4.1<a class="anchor" aria-label="anchor" href="#kggplot-041"></a></h2>
 <p>No change for users: maintenance of the continuous integration, which now follows the minor and patch releases of kpkg.r (<a href="https://github.com/kbosirany/kggplot/issues/41" class="external-link">#41</a>), and of the site configuration (<a href="https://github.com/kbosirany/kggplot/issues/39" class="external-link">#39</a>).</p>

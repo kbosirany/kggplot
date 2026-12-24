@@ -28,6 +28,7 @@ kggplot(
   ymax = NULL,
   xintercept = NULL,
   yintercept = NULL,
+  y2 = NULL,
   vars = NULL,
   type = NULL,
   title = NULL,
@@ -35,6 +36,7 @@ kggplot(
   caption = NULL,
   xlab = NULL,
   ylab = NULL,
+  ylab2 = NULL,
   labels = NULL,
   theme = NULL,
   base_size = NULL,
@@ -80,6 +82,11 @@ kggplot(data, new_data = NULL, ...)
   and
   [`kgg_vline()`](https://kbosirany.github.io/kggplot/reference/kgg_reference.md)).
 
+- y2:
+
+  Column(s) drawn on a secondary y axis (on the right), see the section
+  "Secondary axis".
+
 - vars:
 
   Optional named list of aesthetics (`list(x = "a", y = "b")`), an
@@ -100,6 +107,11 @@ kggplot(data, new_data = NULL, ...)
 - xlab, ylab:
 
   Axis titles (default: the variable names). Use `NA` to remove a title.
+
+- ylab2:
+
+  Title of the secondary axis (default: the names of the `y2` columns,
+  `NA` for none).
 
 - labels:
 
@@ -173,6 +185,40 @@ too. Special values:
 - `x` omitted: the first column (or the row index if `y` is given).
 
 - `y` omitted: all the other columns.
+
+## Secondary axis
+
+`y2 = "col"` draws the column(s) on a secondary axis on the right, whose
+scale is independent from the left one:
+`kggplot(d, "date", "lai", y2 = "yield", type = "line")`. ggplot2 only
+draws an axis that is a transformation of the first one, so the series
+of `y2` are mapped linearly onto the range of the series of the primary
+axis (`a + b * y2`: the same minimum and maximum), and the axis on the
+right is the exact inverse. The map is the same in every layer and every
+facet panel: the labels of the right axis are always exact, but with
+free scales in the panels the series of the secondary axis do not fill
+each panel. The series of the secondary axis are dashed (with the types
+`line`, `path` and `step`, unless you map a `linetype`). A constant
+series, or missing values, are handled. When one colour identifies the
+right axis (one series on the right), its title and labels take this
+colour, unless you add a colour scale yourself. With points coloured by
+group, nothing tells the two axes apart: use lines.
+
+Read such a plot with care: each axis has its own scale, chosen so that
+the series fill the same height. Where the curves cross, and how close
+they look, comes from this choice and says nothing about a relation
+between the variables. To compare them, prefer two plots:
+`kgg_grid(a, b, ncol = 1)`.
+
+It works with the types `point`, `jitter`, `line`, `path`, `step` and
+`smooth` (not with bars and areas, which start from zero, nor with
+`ymin` and `ymax`), a linear scale (not a log scale) and at least one
+series on the primary axis. Another layer can add series to the
+secondary axis with `+ kggplot(other_data, "x", y2 = "col")`. A
+`scale_y_*()` that you add last replaces the secondary axis. The limits
+of
+[`kgg_limits()`](https://kbosirany.github.io/kggplot/reference/kgg_reference.md)
+are in the units of the primary axis.
 
 ## Extending a plot
 

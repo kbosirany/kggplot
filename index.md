@@ -65,4 +65,4 @@ kggplot with your own input classes, plot types and themes.
 
 Branch, version and release conventions are those of
 [kpkg.r](https://github.com/kbosirany/kpkg.r):
-`vignette("workflow", package = "kpkg.r")`.
+`vignette("kpkg-r", package = "kpkg.r")`.

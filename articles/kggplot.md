@@ -289,12 +289,61 @@ A formula such as `panel ~ .` gives a column of panels; `switch = "y"`
 moves the strips to the left and places them outside the axes. `NA`
 removes a title: here the axis titles and the legend title.
 
+## A secondary axis
+
+`y2` draws columns on a second y axis, on the right, whose scale is
+independent from the left one: here the leaf area index and a cumulated
+yield.
+
+``` r
+d <- data.frame(day = 1:120)
+d$lai <- 5 * sin(d$day / 38)
+d$yield <- cumsum(runif(120, 0, 1)) * 3
+
+kggplot(
+  d, "day", "lai", y2 = "yield", type = "line",
+  ylab = "Leaf area index", ylab2 = "Yield (t/ha)"
+)
+```
+
+![](kggplot_files/figure-html/y2-1.png)
+
+ggplot2 only draws a secondary axis that is a transformation of the
+first one. kggplot therefore maps the series of `y2` linearly onto the
+range of the primary series (same minimum and maximum), and draws the
+axis on the right as the exact inverse of this map: its labels are the
+real values. The map is the same in every layer and every panel. The
+series of the secondary axis are dashed, and the right axis takes the
+colour of its series when there is only one.
+
+**Read a plot with two axes with care.** The two scales are chosen so
+that the series fill the same height: where the curves cross, and how
+close they look, says nothing about a relation between the variables. To
+compare them, prefer two plots, one above the other:
+`kgg_grid(a, b, ncol = 1)`.
+
+A colour can still tell groups apart; the right axis then stays black:
+
+``` r
+d2 <- rbind(transform(d, scenario = "rainfed"),
+            transform(d, scenario = "irrigated", yield = yield * 1.6))
+
+kggplot(d2, "day", "lai", y2 = "yield", color = "scenario", type = "line")
+```
+
+![](kggplot_files/figure-html/y2-groups-1.png)
+
+Other layers can add series to the right axis
+(`+ kggplot(other, "day", y2 = "rain", type = "point")`). `y2` works
+with the types `point`, `jitter`, `line`, `path`, `step` and `smooth`,
+on a linear scale, and needs at least one series on the primary axis.
+
 ## Grids of plots
 
 [`kgg_grid()`](https://kbosirany.github.io/kggplot/reference/kgg_grid.md)
 puts several plots in a grid. Pass them one by one or in lists. The grid
-is as square as possible by default, and identical legends are merged
-into a single one, as in a facet.
+is as square as possible by default, and the plots whose colour or fill
+legend has the same title share a single legend, as in a facet.
 
 ``` r
 a <- kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species")
@@ -306,8 +355,8 @@ kgg_grid(Sepal = a, Petal = b, a, b, title = "Iris", tags = "A")
 
 Scales are shared across the plots (`scales = "shared"`): a level keeps
 the same colour in every plot even when the plots do not have the same
-levels, so the merged legend is accurate. Use `scales = "free"` to keep
-each plot’s own scales.
+levels, and the merged legend shows them all. Use `scales = "free"` to
+keep each plot’s own scales.
 
 ``` r
 kgg_grid(
@@ -319,6 +368,12 @@ kgg_grid(
 ```
 
 ![](kggplot_files/figure-html/shared-1.png)
+
+The title of the legend decides: plots with different legend titles keep
+separate scales and legends. To share a legend between columns with
+different names, give them the same title,
+e.g. `labels = list(color = "Site")`. Lines and points draw different
+symbols, so they keep separate legends.
 
 [`kgg_grid_dims()`](https://kbosirany.github.io/kggplot/reference/kgg_grid_dims.md)
 shows the chosen layout. Force it with `nrow` and `ncol`: the plots must
