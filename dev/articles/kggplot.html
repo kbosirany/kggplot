@@ -380,7 +380,8 @@ and the legend title.</p>
 </h2>
 <p><code><a href="../reference/kgg_grid.html">kgg_grid()</a></code> puts several plots in a grid. Pass them one
 by one or in lists. The grid is as square as possible by default, and
-identical legends are merged into a single one, as in a facet.</p>
+the plots whose colour or fill legend has the same title share a single
+legend, as in a facet.</p>
 <div class="sourceCode" id="cb16"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">a</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kggplot.html">kggplot</a></span><span class="op">(</span><span class="va">iris</span>, <span class="st">"Sepal.Length"</span>, <span class="st">"Sepal.Width"</span>, color <span class="op">=</span> <span class="st">"Species"</span><span class="op">)</span></span>
 <span><span class="va">b</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/kggplot.html">kggplot</a></span><span class="op">(</span><span class="va">iris</span>, <span class="st">"Petal.Length"</span>, <span class="st">"Petal.Width"</span>, color <span class="op">=</span> <span class="st">"Species"</span><span class="op">)</span></span>
@@ -388,7 +389,7 @@ identical legends are merged into a single one, as in a facet.</p>
 <p><img src="kggplot_files/figure-html/grid-1.png" class="r-plt" alt="" width="576"></p>
 <p>Scales are shared across the plots (<code>scales = "shared"</code>):
 a level keeps the same colour in every plot even when the plots do not
-have the same levels, so the merged legend is accurate. Use
+have the same levels, and the merged legend shows them all. Use
 <code>scales = "free"</code> to keep each plot’s own scales.</p>
 <div class="sourceCode" id="cb17"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/kgg_grid.html">kgg_grid</a></span><span class="op">(</span></span>
@@ -398,6 +399,11 @@ have the same levels, so the merged legend is accurate. Use
 <span>          color <span class="op">=</span> <span class="st">"Species"</span><span class="op">)</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <p><img src="kggplot_files/figure-html/shared-1.png" class="r-plt" alt="" width="576"></p>
+<p>The title of the legend decides: plots with different legend titles
+keep separate scales and legends. To share a legend between columns with
+different names, give them the same title,
+e.g. <code>labels = list(color = "Site")</code>. Lines and points draw
+different symbols, so they keep separate legends.</p>
 <p><code><a href="../reference/kgg_grid_dims.html">kgg_grid_dims()</a></code> shows the chosen layout. Force it with
 <code>nrow</code> and <code>ncol</code>: the plots must fit in the grid
 (error otherwise), and empty rows or columns trigger a warning.</p>

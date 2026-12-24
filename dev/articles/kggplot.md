@@ -293,8 +293,8 @@ removes a title: here the axis titles and the legend title.
 
 [`kgg_grid()`](https://kbosirany.github.io/kggplot/dev/reference/kgg_grid.md)
 puts several plots in a grid. Pass them one by one or in lists. The grid
-is as square as possible by default, and identical legends are merged
-into a single one, as in a facet.
+is as square as possible by default, and the plots whose colour or fill
+legend has the same title share a single legend, as in a facet.
 
 ``` r
 a <- kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species")
@@ -306,8 +306,8 @@ kgg_grid(Sepal = a, Petal = b, a, b, title = "Iris", tags = "A")
 
 Scales are shared across the plots (`scales = "shared"`): a level keeps
 the same colour in every plot even when the plots do not have the same
-levels, so the merged legend is accurate. Use `scales = "free"` to keep
-each plot’s own scales.
+levels, and the merged legend shows them all. Use `scales = "free"` to
+keep each plot’s own scales.
 
 ``` r
 kgg_grid(
@@ -319,6 +319,12 @@ kgg_grid(
 ```
 
 ![](kggplot_files/figure-html/shared-1.png)
+
+The title of the legend decides: plots with different legend titles keep
+separate scales and legends. To share a legend between columns with
+different names, give them the same title,
+e.g. `labels = list(color = "Site")`. Lines and points draw different
+symbols, so they keep separate legends.
 
 [`kgg_grid_dims()`](https://kbosirany.github.io/kggplot/dev/reference/kgg_grid_dims.md)
 shows the chosen layout. Force it with `nrow` and `ncol`: the plots must

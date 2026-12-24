@@ -6,7 +6,8 @@ one, as lists (possibly nested), or both.
 objects, regular `ggplot` objects and other `kgg_grid` objects are
 accepted. By default the grid is as square as possible (see
 [`kgg_grid_dims()`](https://kbosirany.github.io/kggplot/dev/reference/kgg_grid_dims.md))
-and identical legends are merged into a single one, as in a facet.
+and the plots whose colour or fill legend has the same title share a
+single legend, as in a facet.
 
 ## Usage
 
@@ -57,21 +58,26 @@ kgg_grid(
 
 - scales:
 
-  `"shared"` (default) gives the same colour to the same level in every
-  plot and the same colour limits to continuous colour/fill scales, so a
-  legend merged across plots is truthful (as in a facet). `"free"` keeps
-  the scales of each plot. Only `kggplot` objects are unified: plain
-  `ggplot` objects and nested grids are left untouched.
+  `"shared"` (default) gives the same colour to the same level and the
+  same colour limits to continuous scales in all the plots whose colour
+  (or fill) legend has the same title, so their merged legend is
+  truthful (as in a facet). Plots with different legend titles keep
+  separate scales: to share a legend between columns with different
+  names, give them the same title (`labels = list(color = "Site")`).
+  `"free"` keeps the scales of each plot. Only `kggplot` objects are
+  unified: plain `ggplot` objects and nested grids are left untouched.
 
 - legend:
 
-  `"collect"` (default) merges the legends of all plots into one shared
-  legend, `"each"` keeps one legend per plot, `"none"` removes every
-  legend.
+  `"collect"` (default) gathers the legends on one side, with one legend
+  per title, showing every level. Plots that draw different symbols
+  (lines and points) or use different palettes keep separate legends,
+  and so may plots that combine layers with different levels. `"each"`
+  keeps one legend per plot, `"none"` removes every legend.
 
 - legend_position:
 
-  Position of the shared legend (`"right"`, `"bottom"`, `"left"`,
+  Position of the shared legends (`"right"`, `"bottom"`, `"left"`,
   `"top"`).
 
 - titles:
