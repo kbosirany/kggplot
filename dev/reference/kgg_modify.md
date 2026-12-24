@@ -15,6 +15,7 @@ kgg_labs(
   caption = NULL,
   x = NULL,
   y = NULL,
+  y2 = NULL,
   ...
 )
 
@@ -49,6 +50,11 @@ kgg_facet(p, facet, ...)
 - title, subtitle, caption, x, y:
 
   Titles. `NA` removes a title.
+
+- y2:
+
+  Title of the secondary axis (`NA` for none), see
+  [`kggplot()`](https://kbosirany.github.io/kggplot/dev/reference/kggplot.md).
 
 - theme, base_size, palette, legend, facet:
 

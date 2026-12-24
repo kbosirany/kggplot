@@ -68,6 +68,7 @@ compose it with <code>+</code>, or convert it with <code><a href="as_ggplot.html
 <span>  ymax <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  xintercept <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  yintercept <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  y2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  vars <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  type <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  title <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -75,6 +76,7 @@ compose it with <code>+</code>, or convert it with <code><a href="as_ggplot.html
 <span>  caption <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  xlab <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  ylab <span class="op">=</span> <span class="cn">NULL</span>,</span>
+<span>  ylab2 <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  labels <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  theme <span class="op">=</span> <span class="cn">NULL</span>,</span>
 <span>  base_size <span class="op">=</span> <span class="cn">NULL</span>,</span>
@@ -118,6 +120,11 @@ error bars, for the types <code>ribbon</code>, <code>pointrange</code> and <code
 the types <code>vline</code> and <code>hline</code> (see <code><a href="kgg_reference.html">kgg_hline()</a></code> and <code><a href="kgg_reference.html">kgg_vline()</a></code>).</p></dd>
 
 
+<dt id="arg-y-">y2<a class="anchor" aria-label="anchor" href="#arg-y-"></a></dt>
+<dd><p>Column(s) drawn on a secondary y axis (on the right), see the
+section "Secondary axis".</p></dd>
+
+
 <dt id="arg-vars">vars<a class="anchor" aria-label="anchor" href="#arg-vars"></a></dt>
 <dd><p>Optional named list of aesthetics (<code>list(x = "a", y = "b")</code>),
 an alternative to the arguments above (they take precedence).</p></dd>
@@ -136,6 +143,11 @@ guessed from the data (line for dates and <code>ts</code>, point for numeric
 <dt id="arg-xlab-ylab">xlab, ylab<a class="anchor" aria-label="anchor" href="#arg-xlab-ylab"></a></dt>
 <dd><p>Axis titles (default: the variable names). Use <code>NA</code> to
 remove a title.</p></dd>
+
+
+<dt id="arg-ylab-">ylab2<a class="anchor" aria-label="anchor" href="#arg-ylab-"></a></dt>
+<dd><p>Title of the secondary axis (default: the names of the <code>y2</code>
+columns, <code>NA</code> for none).</p></dd>
 
 
 <dt id="arg-labels">labels<a class="anchor" aria-label="anchor" href="#arg-labels"></a></dt>
@@ -204,6 +216,35 @@ value, not a mapping.</p></li>
 <li><p><code>x</code> omitted: the first column (or the row index if <code>y</code> is given).</p></li>
 <li><p><code>y</code> omitted: all the other columns.</p></li>
 </ul></div>
+    <div class="section level2">
+    <h2 id="secondary-axis">Secondary axis<a class="anchor" aria-label="anchor" href="#secondary-axis"></a></h2>
+
+
+<p><code>y2 = "col"</code> draws the column(s) on a secondary axis on the right, whose
+scale is independent from the left one: <code>kggplot(d, "date", "lai", y2 = "yield", type = "line")</code>. ggplot2 only draws an axis that is a
+transformation of the first one, so the series of <code>y2</code> are mapped linearly
+onto the range of the series of the primary axis (<code>a + b * y2</code>: the same
+minimum and maximum), and the axis on the right is the exact inverse. The
+map is the same in every layer and every facet panel: the labels of the
+right axis are always exact, but with free scales in the panels the series
+of the secondary axis do not fill each panel. The series of the secondary
+axis are dashed (with the types <code>line</code>, <code>path</code> and <code>step</code>, unless you map a
+<code>linetype</code>). A constant series, or missing values, are handled.
+When one colour identifies the right axis (one series on the right), its
+title and labels take this colour, unless you add a colour scale yourself.
+With points coloured by group, nothing tells the two axes apart: use lines.</p>
+<p>Read such a plot with care: each axis has its own scale, chosen so that the
+series fill the same height. Where the curves cross, and how close they
+look, comes from this choice and says nothing about a relation between the
+variables. To compare them, prefer two plots: <code>kgg_grid(a, b, ncol = 1)</code>.</p>
+<p>It works with the types <code>point</code>, <code>jitter</code>, <code>line</code>, <code>path</code>, <code>step</code> and
+<code>smooth</code> (not with bars and areas, which start from zero, nor with <code>ymin</code> and
+<code>ymax</code>), a linear scale (not a log scale) and at least one series on the
+primary axis. Another layer can add series to the secondary axis with
+<code>+ kggplot(other_data, "x", y2 = "col")</code>. A <code>scale_y_*()</code> that you add last
+replaces the secondary axis. The limits of <code><a href="kgg_reference.html">kgg_limits()</a></code> are in the units of
+the primary axis.</p>
+    </div>
     <div class="section level2">
     <h2 id="extending-a-plot">Extending a plot<a class="anchor" aria-label="anchor" href="#extending-a-plot"></a></h2>
 
