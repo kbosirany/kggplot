@@ -30,6 +30,12 @@ the code that calls kggplot.
 
 ## Decisions in force
 
+- 2026-12-24 (#51): `y2` draws a secondary axis, because ggplot2 needs
+  `sec_axis()` and a transform written by hand. Two scales are easy to
+  misread, so the right axis takes the colour of its series when one colour
+  identifies it, and the documentation warns the reader. Rejected: `y2`
+  without safeguard; no `y2` (two plots in `kgg_grid()` stay the advice to
+  compare variables).
 - 2026-12-24 (#53): in `kgg_grid()`, plots share a colour or fill scale and
   one legend when their legend title is the same, because the title is what
   the reader sees. Lines and points of one variable keep separate legends:
