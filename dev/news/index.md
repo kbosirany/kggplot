@@ -1,5 +1,7 @@
 # Changelog
 
+## kggplot (development version)
+
 ## kggplot 0.5.0
 
 This version adds a secondary y axis and fixes the shared legends of
