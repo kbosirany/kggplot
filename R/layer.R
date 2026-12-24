@@ -225,7 +225,11 @@ axis_labels <- function(pl) {
   if (!pl$uni) {
     lab$y <- if (length(pl$y2)) {
       # the left axis: the series of the primary axis
-      if (length(pl$y_primary)) paste(pl$y_primary, collapse = ", ") else NA_character_
+      if (length(pl$y_primary)) {
+        paste(pl$y_primary, collapse = ", ")
+      } else {
+        NA_character_
+      }
     } else if (k == 1L) {
       pl$y
     } else if (k == 0L) {

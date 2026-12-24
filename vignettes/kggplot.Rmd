@@ -270,7 +270,15 @@ kggplot therefore maps the series of `y2` linearly onto the range of the
 primary series (same minimum and maximum), and draws the axis on the right as
 the exact inverse of this map: its labels are the real values. The map is the
 same in every layer and every panel. The series of the secondary axis are
-dashed, and a colour can still tell the groups apart:
+dashed, and the right axis takes the colour of its series when there is only
+one.
+
+**Read a plot with two axes with care.** The two scales are chosen so that the
+series fill the same height: where the curves cross, and how close they look,
+says nothing about a relation between the variables. To compare them, prefer
+two plots, one above the other: `kgg_grid(a, b, ncol = 1)`.
+
+A colour can still tell groups apart; the right axis then stays black:
 
 ```{r y2-groups}
 d2 <- rbind(transform(d, scenario = "rainfed"),

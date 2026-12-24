@@ -43,6 +43,8 @@ geometry parameters, ...). For \code{kgg_labs()}: legend titles such as
 
 \item{title, subtitle, caption, x, y}{Titles. \code{NA} removes a title.}
 
+\item{y2}{Title of the secondary axis (\code{NA} for none), see \code{\link[=kggplot]{kggplot()}}.}
+
 \item{theme, base_size, palette, legend, facet}{See \code{\link[=kggplot]{kggplot()}}.}
 }
 \value{

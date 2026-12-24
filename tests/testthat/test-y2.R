@@ -163,7 +163,9 @@ test_that("degenerate series do not break the map", {
   d$empty <- NA_real_
 
   expect_no_error(
-    suppressWarnings(render(kggplot(d, "day", "lai", y2 = "empty", type = "line")))
+    suppressWarnings(
+      render(kggplot(d, "day", "lai", y2 = "empty", type = "line"))
+    )
   )
 
   # negative values, and very different magnitudes
@@ -414,5 +416,79 @@ test_that("it works with a theme, a palette, a legend and a user scale", {
   expect_s3_class(
     render(kggplot(d, "date", "lai", y2 = "yield", type = "line"))$plot,
     "ggplot"
+  )
+})
+
+# colour of the title of the right axis, NULL when the theme decides
+right_color <- function(g) g$theme$axis.title.y.right$colour
+
+# colour of the points of a series: those of the secondary axis come second
+drawn_colors <- function(g) unique(ggplot2::ggplot_build(g)$data[[1]]$colour)
+
+test_that("the right axis has the colour drawn for its series", {
+  d <- y2_data()
+  draw <- function(...) {
+    as_ggplot(kggplot(d, "day", "lai", y2 = "yield", type = "line", ...))
+  }
+
+  # default colours, a vector, a registered palette
+  for (pal in list(NULL, c("red", "blue"), "okabe_ito")) {
+    g <- draw(palette = pal)
+    expect_equal(right_color(g), drawn_colors(g)[2])
+    expect_equal(g$theme$axis.text.y.right$colour, drawn_colors(g)[2])
+  }
+
+  # a complete theme does not remove the colour
+  g <- draw(theme = "bw")
+  expect_equal(right_color(g), drawn_colors(g)[2])
+})
+
+test_that("the right axis has the shared colour in a grid", {
+  d <- y2_data()
+  a <- kggplot(d, "day", "other", color = "Other", type = "line",
+               labels = list(color = "Series"))
+  b <- kggplot(d, "day", "lai", y2 = "yield", type = "line",
+               labels = list(color = "Series"))
+
+  shared <- shared_scales(list(a, b), full_keys = TRUE)
+  g <- as_ggplot(b, shared = shared[[2]])
+
+  expect_equal(right_color(g), drawn_colors(g)[2])
+  expect_false(right_color(g) == right_color(as_ggplot(b)))
+})
+
+test_that("the right axis is not coloured when no colour identifies it", {
+  d <- y2_data()
+  d$g <- rep(c("u", "v"), length.out = nrow(d))
+
+  # several series on the right
+  p <- kggplot(d, "day", "lai", y2 = c("yield", "other"), type = "line")
+  expect_null(right_color(as_ggplot(p)))
+
+  # the colour tells groups apart, or is a gradient
+  for (col in c("g", "day")) {
+    p <- kggplot(d, "day", "lai", y2 = "yield", color = col, type = "point")
+    expect_null(right_color(as_ggplot(p)))
+  }
+
+  # the same colour on both axes
+  p <- kggplot(d, "day", "lai", y2 = "yield", color = "Site", type = "line")
+  expect_null(right_color(as_ggplot(p)))
+
+  # the user chooses the colours: they are not known
+  p <- kggplot(d, "day", "lai", y2 = "yield", type = "line") +
+    ggplot2::scale_colour_manual(values = c("red", "blue"))
+  expect_null(right_color(as_ggplot(p)))
+})
+
+test_that("a layer alone on the right axis gives it its colour", {
+  d <- y2_data()
+  p <- kggplot(d, "day", "lai", color = "LAI", type = "line") +
+    kggplot(d, "day", y2 = "yield", color = "Yield", type = "point")
+
+  g <- as_ggplot(p)
+
+  expect_equal(
+    right_color(g), unique(ggplot2::ggplot_build(g)$data[[2]]$colour)
   )
 })

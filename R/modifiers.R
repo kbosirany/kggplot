@@ -14,6 +14,7 @@
 #'   geometry parameters, ...). For `kgg_labs()`: legend titles such as
 #'   `color = "Species"`. For `kgg_facet()`: arguments of the facet function.
 #' @param title,subtitle,caption,x,y Titles. `NA` removes a title.
+#' @param y2 Title of the secondary axis (`NA` for none), see [kggplot()].
 #' @param theme,base_size,palette,legend,facet See [kggplot()].
 #'
 #' @return A `kggplot`.

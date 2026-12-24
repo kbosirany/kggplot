@@ -36,6 +36,15 @@
 #' of the secondary axis do not fill each panel. The series of the secondary
 #' axis are dashed (with the types `line`, `path` and `step`, unless you map a
 #' `linetype`). A constant series, or missing values, are handled.
+#' When one colour identifies the right axis (one series on the right), its
+#' title and labels take this colour, unless you add a colour scale yourself.
+#' With points coloured by group, nothing tells the two axes apart: use lines.
+#'
+#' Read such a plot with care: each axis has its own scale, chosen so that the
+#' series fill the same height. Where the curves cross, and how close they
+#' look, comes from this choice and says nothing about a relation between the
+#' variables. To compare them, prefer two plots: `kgg_grid(a, b, ncol = 1)`.
+#'
 #' It works with the types `point`, `jitter`, `line`, `path`, `step` and
 #' `smooth` (not with bars and areas, which start from zero, nor with `ymin` and
 #' `ymax`), a linear scale (not a log scale) and at least one series on the

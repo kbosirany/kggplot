@@ -65,7 +65,8 @@ y2_map <- function(prim, sec) {
 }
 
 # Maps the series of the secondary axis onto the primary one, for all the
-# layers together. Returns the layers and the map (NULL without secondary axis).
+# layers together. Returns the layers, the map (NULL without secondary axis)
+# and, for each layer, which rows are on the secondary axis.
 apply_y2 <- function(res) {
   has <- vapply(res, function(r) length(r$y2) > 0L, logical(1))
   if (!any(has)) return(list(res = res, map = NULL))
@@ -100,10 +101,12 @@ apply_y2 <- function(res) {
   map <- y2_map(prim, sec)
   for (i in seq_along(res)) {
     if (any(is_sec[[i]])) {
-      res[[i]]$data$y[is_sec[[i]]] <- map$a + map$b * res[[i]]$data$y[is_sec[[i]]]
+      y <- res[[i]]$data$y
+      y[is_sec[[i]]] <- map$a + map$b * y[is_sec[[i]]]
+      res[[i]]$data$y <- y
     }
   }
-  list(res = res, map = map)
+  list(res = res, map = map, is_sec = is_sec)
 }
 
 # The secondary axis (inverse of the map), its title, and a dashed line for
@@ -139,4 +142,50 @@ add_y2_scales <- function(p, y2, res, ylab2) {
     p <- p + ggplot2::scale_linetype_manual(values = unlist(lt))
   }
   p
+}
+
+# The colour level that identifies the secondary axis: all its series have this
+# level and no series of the primary axis does. NULL when there is none (several
+# series on the right, or a colour that tells groups apart).
+y2_color_level <- function(y2) {
+  levels_of <- function(sec) {
+    unique(unlist(Map(function(r, is_sec) {
+      as.character(r$data$colour)[is_sec == sec]
+    }, y2$res, y2$is_sec)))
+  }
+  level <- levels_of(TRUE)
+  if (length(level) != 1L || is.na(level)) return(NULL)
+  if (level %in% levels_of(FALSE)) return(NULL)
+  level
+}
+
+# Two scales in one panel are easy to misread: the title and the labels of the
+# right axis take the colour of its series, so the reader knows which scale to
+# use. Nothing is done when the user adds a colour scale: its colours are not
+# known here, and a wrong colour would mislead.
+color_y2_axis <- function(p, y2, pal, shared, extras) {
+  if (is.null(y2$map)) return(p)
+  user <- ggplot2::ggplot()
+  for (e in extras) user <- user + e
+  if (user$scales$has_scale("colour")) return(p)
+
+  vals <- lapply(y2$res, function(r) r$data$colour)
+  vals <- Filter(Negate(is.null), vals)
+  if (any(vapply(vals, is.numeric, logical(1)))) return(p)
+  level <- y2_color_level(y2)
+  if (is.null(level)) return(p)
+
+  # without palette nor grid, ggplot2 chooses the colours: set the scale here
+  # so that the series and the axis have the same colour
+  pal <- pal %||% hue_palette
+  if (!p$scales$has_scale("colour")) {
+    p <- p + color_scale("colour", vals, pal)
+  }
+  lv <- shared$colour$levels %||% level_union(vals)
+  color <- unname(palette_values(pal, lv)[level])
+  if (is.na(color)) return(p)
+  p + ggplot2::theme(
+    axis.title.y.right = ggplot2::element_text(colour = color),
+    axis.text.y.right = ggplot2::element_text(colour = color)
+  )
 }

@@ -42,6 +42,7 @@ as_ggplot.kggplot <- function(x, ..., shared = NULL) {
   p <- p + build_labs(res, x$labels)
   if (!is.null(theme$theme)) p <- p + theme$theme
   p <- add_y2_scales(p, y2, res, x$ylab2)
+  p <- color_y2_axis(p, y2, pal, shared, x$extras)
   p <- add_legend(p, x$legend)
   p <- add_facet(p, x$facet, x$facet_args)
 
