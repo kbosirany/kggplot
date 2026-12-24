@@ -1,5 +1,11 @@
 # kggplot (development version)
 
+* `kgg_grid()` draws one legend per legend title (#53). Plots with the same
+  title and only some levels in common now share one legend showing every
+  level, instead of one legend each. Plots with different titles no longer mix
+  their levels, colours or limits: to share a scale between columns with
+  different names, give them the same legend title.
+
 # kggplot 0.4.1
 
 No change for users: maintenance of the continuous integration, which

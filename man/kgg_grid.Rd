@@ -39,16 +39,21 @@ are not given (1 = square, 16/9 = wide).}
 \item{byrow}{Fill the grid by row (\code{TRUE}, default) or by column.}
 
 \item{scales}{\code{"shared"} (default) gives the same colour to the same level
-in every plot and the same colour limits to continuous colour/fill
-scales, so a legend merged across plots is truthful (as in a facet).
-\code{"free"} keeps the scales of each plot. Only \code{kggplot} objects are
-unified: plain \code{ggplot} objects and nested grids are left untouched.}
+and the same colour limits to continuous scales in all the plots whose
+colour (or fill) legend has the same title, so their merged legend is
+truthful (as in a facet). Plots with different legend titles keep separate
+scales: to share a legend between columns with different names, give them
+the same title (\code{labels = list(color = "Site")}). \code{"free"} keeps the
+scales of each plot. Only \code{kggplot} objects are unified: plain \code{ggplot}
+objects and nested grids are left untouched.}
 
-\item{legend}{\code{"collect"} (default) merges the legends of all plots into
-one shared legend, \code{"each"} keeps one legend per plot, \code{"none"} removes
-every legend.}
+\item{legend}{\code{"collect"} (default) gathers the legends on one side, with
+one legend per title, showing every level. Plots that draw different
+symbols (lines and points) or use different palettes keep separate
+legends, and so may plots that combine layers with different levels.
+\code{"each"} keeps one legend per plot, \code{"none"} removes every legend.}
 
-\item{legend_position}{Position of the shared legend (\code{"right"},
+\item{legend_position}{Position of the shared legends (\code{"right"},
 \code{"bottom"}, \code{"left"}, \code{"top"}).}
 
 \item{titles}{Use the names of the plots as cell titles? \code{NULL} (default)
@@ -72,8 +77,9 @@ A \code{kgg_grid}, printed as a patchwork; convert it with
 \code{kgg_grid()} arranges several plots in a grid. Plots can be given one by
 one, as lists (possibly nested), or both. \code{\link[=kggplot]{kggplot()}} objects, regular
 \code{ggplot} objects and other \code{kgg_grid} objects are accepted. By default the
-grid is as square as possible (see \code{\link[=kgg_grid_dims]{kgg_grid_dims()}}) and identical legends
-are merged into a single one, as in a facet.
+grid is as square as possible (see \code{\link[=kgg_grid_dims]{kgg_grid_dims()}}) and the plots whose
+colour or fill legend has the same title share a single legend, as in a
+facet.
 }
 \examples{
 a <- kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species")
