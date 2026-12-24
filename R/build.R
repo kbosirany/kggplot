@@ -29,16 +29,20 @@ as_ggplot.ggplot <- function(x, ...) x
 #' @export
 #' @rdname as_ggplot
 as_ggplot.kggplot <- function(x, ..., shared = NULL) {
-  res <- resolve_layers(x)
+  y2 <- apply_y2(resolve_layers(x))
+  res <- y2$res
 
   p <- ggplot2::ggplot()
-  for (r in res) p <- p + make_geom(r)
+  full <- full_keys(res, shared)
+  for (i in seq_along(res)) p <- p + show_keys(make_geom(res[[i]]), full[[i]])
 
   theme <- resolve_theme(x$theme, x$base_size)
   pal <- resolve_palette(x$palette %||% theme$palette)
   p <- add_color_scales(p, res, pal, shared)
   p <- p + build_labs(res, x$labels)
   if (!is.null(theme$theme)) p <- p + theme$theme
+  p <- add_y2_scales(p, y2, res, x$ylab2)
+  p <- color_y2_axis(p, y2, pal, shared, x$extras)
   p <- add_legend(p, x$legend)
   p <- add_facet(p, x$facet, x$facet_args)
 
@@ -63,6 +67,39 @@ add_color_scales <- function(p, res, pal, shared = NULL) {
     p <- p + color_scale(a, vals, pal, sh)
   }
   p
+}
+
+# Aesthetics for which each layer draws the key of every shared level. ggplot2
+# leaves blank the key of a level absent from a plot, so the legends of a grid
+# would differ and not merge. A layer that holds only some levels of its plot
+# (`color = "Observed"`) is left out: its symbol is specific to its own levels.
+full_keys <- function(res, shared) {
+  out <- rep(list(character()), length(res))
+  for (a in names(shared)) {
+    if (!isTRUE(shared[[a]]$full_keys)) next
+    present <- lapply(res, function(r) {
+      setdiff(as.character(unique(r$data[[a]])), NA)
+    })
+    lv <- unique(unlist(present))
+    for (i in seq_along(res)) {
+      if (setequal(present[[i]], lv)) out[[i]] <- c(out[[i]], a)
+    }
+  }
+  out
+}
+
+# Set `show.legend` on the ggplot2 layer(s) of a geom, unless the user did
+show_keys <- function(geom, aes) {
+  if (!length(aes)) return(geom)
+  if (inherits(geom, "Layer")) {
+    if (identical(geom$show.legend, NA)) {
+      geom$show.legend <- stats::setNames(rep(TRUE, length(aes)), aes)
+    }
+    return(geom)
+  }
+  # `geom_sf()` and the types with an `extra` give a list
+  if (rlang::is_bare_list(geom)) return(lapply(geom, show_keys, aes = aes))
+  geom
 }
 
 color_scale <- function(aesthetic, vals, pal, shared = NULL) {
@@ -116,6 +153,13 @@ build_labs <- function(res, explicit) {
   # lapply drops nothing but keeps NULL entries, which ggplot2 reads as
   # "remove this title"
   do.call(ggplot2::labs, lab)
+}
+
+# Titles of the colour and fill legends as drawn: `+ labs()` comes last and wins
+legend_titles <- function(x, res) {
+  p <- ggplot2::ggplot() + build_labs(res, x$labels)
+  for (e in x$extras) p <- p + e
+  list(colour = p$labels[["colour"]], fill = p$labels[["fill"]])
 }
 
 # Keep the first non-NA title of each aesthetic

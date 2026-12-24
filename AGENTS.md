@@ -1,10 +1,5 @@
 # kggplot: project context
 
-What the code and git do not say: the goal, the decisions in force, the
-open questions. Update this file in the same PR as the change: replace the
-outdated line, date it, cite the issue. Stay under 100 lines; history goes
-to `NEWS.md` and the issues.
-
 ## Goal
 
 Draw a complete ggplot2 graphic (reshaping, mappings, geometry, labels,
@@ -35,24 +30,22 @@ the code that calls kggplot.
 
 ## Decisions in force
 
+- 2026-12-24 (#51): `y2` draws a secondary axis, because ggplot2 needs
+  `sec_axis()` and a transform written by hand. Two scales are easy to
+  misread, so the right axis takes the colour of its series when one colour
+  identifies it, and the documentation warns the reader. Rejected: `y2`
+  without safeguard; no `y2` (two plots in `kgg_grid()` stay the advice to
+  compare variables).
+- 2026-12-24 (#53): in `kgg_grid()`, plots share a colour or fill scale and
+  one legend when their legend title is the same, because the title is what
+  the reader sees. Lines and points of one variable keep separate legends:
+  their symbols differ.
 - 2026-12-16 (#28, replaces the built-in `"inrae"` theme of 2026-10-03):
   kggplot refers to no institution, like kquarto.r. The INRAE theme and
   palette are in `kggplot.inrae`, so the charter can grow (fonts, logo)
   with its own dependencies. Done while kggplot is young: removing
   `theme = "inrae"` breaks the code that calls it. Rejected: keeping it
   until a dependency is needed (the break would cost more later).
-
-## Conventions
-
-- Everything in English: code, roxygen, README, NEWS, commits (`feat:`,
-  `fix:`, `docs:`...). 80 characters per line.
-- Issue, branch from `dev`, draft PR to `dev`; `dev` goes to `main` for a
-  release.
-- 2026-12-17 (#35, #37): `dev` and `main` take no direct push (rulesets
-  of the same names). A PR
-  merges once the jobs of `CI` and `actionlint` pass; `R-CMD-check-os`
-  is not required, it does not run on PRs. The version commits of a
-  release go through a PR too.
 
 ## Check a change
 

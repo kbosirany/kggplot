@@ -1,3 +1,27 @@
+# kggplot 0.5.0
+
+This version adds a secondary y axis and fixes the shared legends of
+`kgg_grid()`.
+
+## New features
+
+* Secondary y axis: `y2 = "column"` draws columns on a second axis on the
+  right (title with `ylab2`, or `kgg_labs(y2 = )`) (#51). The series of `y2`
+  are mapped linearly onto the range of the primary series, and the axis on
+  the right is the exact inverse of the map, the same in every layer and every
+  panel. Lines on the right axis are dashed, and the axis takes the colour of
+  its series when one colour identifies it. Works with the types `point`,
+  `jitter`, `line`, `path`, `step` and `smooth`; bars and areas,
+  `ymin`/`ymax` and a missing primary series are refused with a clear message.
+
+## Changes in the grids
+
+* `kgg_grid()` draws one legend per legend title (#53). Plots with the same
+  title and only some levels in common now share one legend showing every
+  level, instead of one legend each. Plots with different titles no longer mix
+  their levels, colours or limits: to share a scale between columns with
+  different names, give them the same legend title.
+
 # kggplot 0.4.1
 
 No change for users: maintenance of the continuous integration, which

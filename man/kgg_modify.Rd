@@ -19,6 +19,7 @@ kgg_labs(
   caption = NULL,
   x = NULL,
   y = NULL,
+  y2 = NULL,
   ...
 )
 
@@ -41,6 +42,8 @@ geometry parameters, ...). For \code{kgg_labs()}: legend titles such as
 \code{color = "Species"}. For \code{kgg_facet()}: arguments of the facet function.}
 
 \item{title, subtitle, caption, x, y}{Titles. \code{NA} removes a title.}
+
+\item{y2}{Title of the secondary axis (\code{NA} for none), see \code{\link[=kggplot]{kggplot()}}.}
 
 \item{theme, base_size, palette, legend, facet}{See \code{\link[=kggplot]{kggplot()}}.}
 }

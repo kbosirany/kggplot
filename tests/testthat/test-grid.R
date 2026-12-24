@@ -1,12 +1,13 @@
 p1 <- kggplot(iris, "Sepal.Length", "Sepal.Width", color = "Species")
 p2 <- kggplot(iris, "Petal.Length", "Petal.Width", color = "Species")
 
+# Legends drawn in a grid: a guide box holds one or several of them
 n_legends <- function(g) {
   gt <- patchwork::patchworkGrob(g)
-  i <- grep("guide-box", gt$layout$name)
-  sum(vapply(gt$grobs[i], function(x) {
-    !inherits(x, "zeroGrob") && length(x$grobs) > 0
-  }, logical(1)))
+  boxes <- gt$grobs[grep("guide-box", gt$layout$name)]
+  sum(vapply(boxes, function(x) {
+    if (inherits(x, "gtable")) sum(grepl("^guides", x$layout$name)) else 0L
+  }, integer(1)))
 }
 
 test_that("automatic dimensions are as square as possible", {
@@ -158,4 +159,104 @@ test_that("mixed or absent aesthetics and ggplot inputs are left alone", {
     ggplot2::ggplot_build(as_ggplot(kgg_grid(as_ggplot(q1), q2)))
   )
   expect_error(kgg_grid(q1, scales = "x"))
+})
+
+# One plot of the levels `lv`, in a column named `var`
+level_plot <- function(lv, var = "g", aes = "color", type = "point", ...) {
+  d <- data.frame(x = rep(1:3, length(lv)), y = seq_len(3 * length(lv)))
+  d[[var]] <- rep(lv, each = 3)
+  args <- stats::setNames(list(var), aes)
+  rlang::exec(kggplot, d, "x", "y", type = type, !!!args, ...)
+}
+
+colour_limits <- function(p, aes = "colour") {
+  ggplot2::ggplot_build(p)$plot$scales$get_scales(aes)$get_limits()
+}
+
+# show.legend of each ggplot2 layer of a plot
+key_settings <- function(p) {
+  unname(lapply(p$layers, function(l) l$show.legend))
+}
+
+test_that("partly common levels give one legend", {
+  sets <- list(c("a", "b"), c("b", "c"), c("a", "c"), c("a", "b", "c"))
+  for (type in c("point", "line")) {
+    g <- as_ggplot(kgg_grid(lapply(sets, level_plot, type = type)))
+    expect_equal(n_legends(g), 1)
+  }
+  g <- as_ggplot(kgg_grid(lapply(sets, level_plot, aes = "fill", type = "bar")))
+  expect_equal(n_legends(g), 1)
+  expect_equal(colour_limits(g[[1]], "fill"), c("a", "b", "c"))
+})
+
+test_that("each legend title has its own scale and legend", {
+  g <- as_ggplot(kgg_grid(
+    level_plot(c("a", "b")), level_plot(c("u", "v"), "site"),
+    level_plot(c("b", "c"))
+  ))
+  expect_equal(n_legends(g), 2)
+  expect_equal(colour_limits(g[[1]]), c("a", "b", "c"))
+  expect_equal(colour_limits(g[[2]]), c("u", "v"))
+  expect_equal(colour_limits(g[[3]]), c("a", "b", "c"))
+})
+
+test_that("the title shown decides, wherever it is set", {
+  p <- level_plot(c("a", "b"), "site")
+  q <- level_plot(c("b", "c"), "place")
+  expect_equal(n_legends(as_ggplot(kgg_grid(p, q))), 2)
+  same <- list(
+    kgg_labs(q, color = "site"), q + ggplot2::labs(colour = "site")
+  )
+  for (q2 in same) {
+    expect_equal(n_legends(as_ggplot(kgg_grid(p, q2))), 1)
+  }
+})
+
+test_that("continuous limits are shared per legend title", {
+  num <- function(z, var) {
+    kggplot(stats::setNames(data.frame(1:2, 1:2, z), c("x", "y", var)),
+            "x", "y", color = var)
+  }
+  g <- as_ggplot(kgg_grid(
+    num(c(0, 1), "ratio"), num(c(5, 90), "mass"), num(c(0.5, 2), "ratio")
+  ))
+  expect_equal(n_legends(g), 2)
+  expect_equal(colour_limits(g[[1]]), c(0, 2))
+  expect_equal(colour_limits(g[[2]]), c(5, 90))
+})
+
+test_that("reference lines add no key to the shared legend", {
+  p <- level_plot(c("a", "b")) + kgg_hline(2)
+  g <- as_ggplot(kgg_grid(p, level_plot(c("b", "c"))))
+  expect_equal(n_legends(g), 1)
+  expect_equal(key_settings(g[[1]]), list(c(colour = TRUE), NA))
+})
+
+test_that("layers that name their own entry keep their own key", {
+  p <- level_plot("a", type = "point", labels = list(color = "Source")) +
+    level_plot("b", type = "line")
+  g <- as_ggplot(kgg_grid(p, p))
+  expect_equal(n_legends(g), 1)
+  expect_equal(key_settings(g[[1]]), list(NA, NA))
+})
+
+test_that("show.legend and legend = \"each\" are left alone", {
+  p <- level_plot(c("a", "b"), show.legend = FALSE)
+  q <- level_plot(c("b", "c"))
+  g <- as_ggplot(kgg_grid(p, q))
+  expect_equal(key_settings(g[[1]]), list(FALSE))
+  expect_equal(n_legends(g), 1)
+  each <- as_ggplot(kgg_grid(q, q, legend = "each"))
+  expect_equal(key_settings(each[[1]]), list(NA))
+  expect_equal(n_legends(each), 2)
+})
+
+test_that("maps share one legend too", {
+  skip_if_not_installed("sf")
+  map <- function(lv) {
+    pts <- sf::st_sfc(lapply(seq_along(lv), function(i) sf::st_point(c(i, i))))
+    kggplot(sf::st_sf(g = lv, geometry = pts), color = "g")
+  }
+  g <- as_ggplot(kgg_grid(map(c("a", "b")), map(c("b", "c"))))
+  expect_equal(n_legends(g), 1)
 })

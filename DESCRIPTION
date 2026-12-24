@@ -1,7 +1,7 @@
 Package: kggplot
 Type: Package
 Title: Concise, Composable 'ggplot2' Plots from a Single Call
-Version: 0.4.1
+Version: 0.5.0
 Authors@R: c(
     person(
       given = c("Kevin", "Bosirany"),
