@@ -3,8 +3,9 @@
 #' `kgg_grid()` arranges several plots in a grid. Plots can be given one by
 #' one, as lists (possibly nested), or both. [kggplot()] objects, regular
 #' `ggplot` objects and other `kgg_grid` objects are accepted. By default the
-#' grid is as square as possible (see [kgg_grid_dims()]) and identical legends
-#' are merged into a single one, as in a facet.
+#' grid is as square as possible (see [kgg_grid_dims()]) and the plots whose
+#' colour or fill legend has the same title share a single legend, as in a
+#' facet.
 #'
 #' @param ... Plots (`kggplot`, `ggplot`, `kgg_grid`) or lists of plots.
 #'   Names become the title of each cell (see `titles`).
@@ -17,14 +18,19 @@
 #'   are not given (1 = square, 16/9 = wide).
 #' @param byrow Fill the grid by row (`TRUE`, default) or by column.
 #' @param scales `"shared"` (default) gives the same colour to the same level
-#'   in every plot and the same colour limits to continuous colour/fill
-#'   scales, so a legend merged across plots is truthful (as in a facet).
-#'   `"free"` keeps the scales of each plot. Only `kggplot` objects are
-#'   unified: plain `ggplot` objects and nested grids are left untouched.
-#' @param legend `"collect"` (default) merges the legends of all plots into
-#'   one shared legend, `"each"` keeps one legend per plot, `"none"` removes
-#'   every legend.
-#' @param legend_position Position of the shared legend (`"right"`,
+#'   and the same colour limits to continuous scales in all the plots whose
+#'   colour (or fill) legend has the same title, so their merged legend is
+#'   truthful (as in a facet). Plots with different legend titles keep separate
+#'   scales: to share a legend between columns with different names, give them
+#'   the same title (`labels = list(color = "Site")`). `"free"` keeps the
+#'   scales of each plot. Only `kggplot` objects are unified: plain `ggplot`
+#'   objects and nested grids are left untouched.
+#' @param legend `"collect"` (default) gathers the legends on one side, with
+#'   one legend per title, showing every level. Plots that draw different
+#'   symbols (lines and points) or use different palettes keep separate
+#'   legends, and so may plots that combine layers with different levels.
+#'   `"each"` keeps one legend per plot, `"none"` removes every legend.
+#' @param legend_position Position of the shared legends (`"right"`,
 #'   `"bottom"`, `"left"`, `"top"`).
 #' @param titles Use the names of the plots as cell titles? `NULL` (default)
 #'   does so when at least one plot is named.
@@ -188,11 +194,13 @@ as_ggplot.kgg_grid <- function(x, ...) {
   rlang::check_installed("patchwork", reason = "to draw grids.")
   nms <- names(x$plots) %||% rep("", length(x$plots))
   use_titles <- x$titles %||% any(nzchar(nms))
-  shared <- if (x$scales == "shared") shared_scales(x$plots)
+  shared <- if (x$scales == "shared") {
+    shared_scales(x$plots, full_keys = x$legend == "collect")
+  }
   plots <- lapply(seq_along(x$plots), function(i) {
     el <- x$plots[[i]]
     p <- if (inherits(el, "kggplot")) {
-      as_ggplot(el, shared = shared)
+      as_ggplot(el, shared = shared[[i]])
     } else {
       as_ggplot(el)
     }
@@ -242,21 +250,36 @@ autoplot.kgg_grid <- function(object, ...) as_ggplot(object)
   e1
 }
 
-# Levels (discrete) or range (continuous) of the colour and fill aesthetics
-# over all the kggplot objects of a grid. An aesthetic that is discrete in
-# some plots and continuous in others is not shared.
-shared_scales <- function(plots) {
-  res <- unlist(
-    lapply(Filter(function(p) inherits(p, "kggplot"), plots), resolve_layers),
-    recursive = FALSE
-  )
-  out <- lapply(c(colour = "colour", fill = "fill"), function(a) {
-    vals <- Filter(Negate(is.null), lapply(res, function(r) r$data[[a]]))
-    if (!length(vals)) return(NULL)
-    num <- vapply(vals, is.numeric, logical(1))
-    if (all(num)) return(list(limits = range(unlist(vals), na.rm = TRUE)))
-    if (!any(num)) return(list(levels = level_union(vals)))
-    NULL
-  })
-  Filter(Negate(is.null), out)
+# Scales imposed on each plot of a grid, as a list parallel to `plots`: the
+# levels (discrete) or range (continuous) of the colour and fill aesthetics
+# over the kggplot objects whose legend has the same title. An aesthetic that
+# is discrete in some of them and continuous in others is not shared.
+# `full_keys` asks for the key of every level in every plot.
+shared_scales <- function(plots, full_keys) {
+  out <- rep(list(list()), length(plots))
+  own <- which(vapply(plots, inherits, logical(1), what = "kggplot"))
+  res <- lapply(plots[own], resolve_layers)
+  titles <- Map(legend_titles, plots[own], res)
+
+  for (a in c("colour", "fill")) {
+    # a title may be an expression, hence the hash
+    key <- vapply(titles, function(t) rlang::hash(t[[a]]), character(1))
+    for (same in split(seq_along(own), key)) {
+      sh <- shared_scale(unlist(res[same], recursive = FALSE), a)
+      if (is.null(sh)) next
+      if (!is.null(sh$levels)) sh$full_keys <- full_keys
+      for (i in own[same]) out[[i]][[a]] <- sh
+    }
+  }
+  out
+}
+
+# Levels or range of one aesthetic over resolved layers
+shared_scale <- function(res, a) {
+  vals <- Filter(Negate(is.null), lapply(res, function(r) r$data[[a]]))
+  if (!length(vals)) return(NULL)
+  num <- vapply(vals, is.numeric, logical(1))
+  if (all(num)) return(list(limits = range(unlist(vals), na.rm = TRUE)))
+  if (!any(num)) return(list(levels = level_union(vals)))
+  NULL
 }

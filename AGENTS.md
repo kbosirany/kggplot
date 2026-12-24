@@ -30,6 +30,10 @@ the code that calls kggplot.
 
 ## Decisions in force
 
+- 2026-12-24 (#53): in `kgg_grid()`, plots share a colour or fill scale and
+  one legend when their legend title is the same, because the title is what
+  the reader sees. Lines and points of one variable keep separate legends:
+  their symbols differ.
 - 2026-12-16 (#28, replaces the built-in `"inrae"` theme of 2026-10-03):
   kggplot refers to no institution, like kquarto.r. The INRAE theme and
   palette are in `kggplot.inrae`, so the charter can grow (fonts, logo)
